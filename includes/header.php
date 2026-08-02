@@ -22,8 +22,22 @@ if (!isset($_SESSION['user'])) {
     exit;
 }
 
-// Active link helper function
+$user_role = $_SESSION['user']['role'] ?? 'admin';
+
+// Permission check for Pimpinan role
 $current_script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME']);
+if ($user_role === 'pimpinan') {
+    $current_file = basename($current_script);
+    $is_in_laporan = (strpos($current_script, '/laporan/') !== false);
+    $is_index = ($current_file === 'index.php' && strpos($current_script, '/pasien/') === false && strpos($current_script, '/dokter/') === false && strpos($current_script, '/obat/') === false && strpos($current_script, '/rekam_medis/') === false && strpos($current_script, '/pembayaran/') === false);
+
+    if (!$is_index && !$is_in_laporan && $current_file !== 'logout.php') {
+        header('Location: ' . $base_url . 'index.php');
+        exit;
+    }
+}
+
+// Active link helper function
 if (!function_exists('is_active')) {
     function is_active($path, $current_script) {
         if ($path === 'index.php') {
@@ -69,24 +83,26 @@ if (!function_exists('is_active')) {
                 <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span> Dashboard
             </a>
 
-            <div class="nav-section-label"> Master Data</div>
-            <a href="<?= $base_url; ?>pasien/" class="nav-item <?= is_active('/pasien/', $current_script) ? 'active' : ''; ?>">
-                <span class="nav-icon"><i class="fa-solid fa-hospital-user"></i></span> Data Pasien
-            </a>
-            <a href="<?= $base_url; ?>dokter/" class="nav-item <?= is_active('/dokter/', $current_script) ? 'active' : ''; ?>">
-                <span class="nav-icon"><i class="fa-solid fa-user-doctor"></i></span> Data Dokter
-            </a>
-            <a href="<?= $base_url; ?>obat/" class="nav-item <?= is_active('/obat/', $current_script) ? 'active' : ''; ?>">
-                <span class="nav-icon"><i class="fa-solid fa-pills"></i></span> Data Obat
-            </a>
+            <?php if ($user_role !== 'pimpinan'): ?>
+                <div class="nav-section-label"> Master Data</div>
+                <a href="<?= $base_url; ?>pasien/" class="nav-item <?= is_active('/pasien/', $current_script) ? 'active' : ''; ?>">
+                    <span class="nav-icon"><i class="fa-solid fa-hospital-user"></i></span> Data Pasien
+                </a>
+                <a href="<?= $base_url; ?>dokter/" class="nav-item <?= is_active('/dokter/', $current_script) ? 'active' : ''; ?>">
+                    <span class="nav-icon"><i class="fa-solid fa-user-doctor"></i></span> Data Dokter
+                </a>
+                <a href="<?= $base_url; ?>obat/" class="nav-item <?= is_active('/obat/', $current_script) ? 'active' : ''; ?>">
+                    <span class="nav-icon"><i class="fa-solid fa-pills"></i></span> Data Obat
+                </a>
 
-            <div class="nav-section-label"> Pelayanan & Kasir</div>
-            <a href="<?= $base_url; ?>rekam_medis/" class="nav-item <?= is_active('/rekam_medis/', $current_script) ? 'active' : ''; ?>">
-                <span class="nav-icon"><i class="fa-solid fa-file-medical"></i></span> Rekam Medis
-            </a>
-            <a href="<?= $base_url; ?>pembayaran/" class="nav-item <?= is_active('/pembayaran/', $current_script) ? 'active' : ''; ?>">
-                <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span> Pembayaran
-            </a>
+                <div class="nav-section-label"> Pelayanan & Kasir</div>
+                <a href="<?= $base_url; ?>rekam_medis/" class="nav-item <?= is_active('/rekam_medis/', $current_script) ? 'active' : ''; ?>">
+                    <span class="nav-icon"><i class="fa-solid fa-file-medical"></i></span> Rekam Medis
+                </a>
+                <a href="<?= $base_url; ?>pembayaran/" class="nav-item <?= is_active('/pembayaran/', $current_script) ? 'active' : ''; ?>">
+                    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span> Pembayaran
+                </a>
+            <?php endif; ?>
 
             <div class="nav-section-label"> Laporan</div>
             <a href="<?= $base_url; ?>laporan/laporan_pasien.php" class="nav-item <?= is_active('laporan_pasien.php', $current_script) ? 'active' : ''; ?>">

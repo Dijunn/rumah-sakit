@@ -20,7 +20,7 @@ CREATE TABLE `users` (
   `username` VARCHAR(50) NOT NULL UNIQUE,
   `password` VARCHAR(255) NOT NULL,
   `nama_lengkap` VARCHAR(100) NOT NULL,
-  `role` ENUM('admin', 'dokter', 'kasir') NOT NULL DEFAULT 'admin'
+  `role` ENUM('admin', 'dokter', 'kasir', 'pimpinan') NOT NULL DEFAULT 'admin'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -106,7 +106,8 @@ CREATE TABLE `pembayaran` (
 -- SEED DATA
 -- ========================================================
 
--- Insert Default Admin User (username: admin / password: admin123)
+-- Insert Default Admin & Pimpinan User (password: admin123)
 INSERT INTO `users` (`id_user`, `username`, `password`, `nama_lengkap`, `role`) VALUES
-(1, 'admin', '$2y$10$s/xQsYE9Qk9HfLwz7yd1xuhhMGcmkttubQuVo7XXBbOSr/LxQzurq', 'Administrator System', 'admin');
+(1, 'admin', '$2y$10$s/xQsYE9Qk9HfLwz7yd1xuhhMGcmkttubQuVo7XXBbOSr/LxQzurq', 'Administrator System', 'admin'),
+(2, 'pimpinan', '$2y$10$s/xQsYE9Qk9HfLwz7yd1xuhhMGcmkttubQuVo7XXBbOSr/LxQzurq', 'Direktur Pimpinan RS', 'pimpinan');
 

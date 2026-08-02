@@ -23,11 +23,15 @@ Sistem Informasi Rumah Sakit (SIMRS) berbasis **PHP 8.2 Native** dan **MySQL** y
 
 ## Kredensial Akun Default
 
-Setelah mengimpor database, gunakan kredensial berikut untuk login pertama kali:
+Setelah mengimpor database, gunakan kredensial berikut untuk login:
 
 * **URL Web**: [http://localhost/rumah-sakit](http://localhost/rumah-sakit)
-* **Username**: `admin`
-* **Password**: `admin123`
+* **Akun Admin** (Akses Penuh):
+  - **Username**: `admin`
+  - **Password**: `admin123`
+* **Akun Pimpinan** (Akses Dashboard & Laporan):
+  - **Username**: `pimpinan`
+  - **Password**: `admin123`
 
 ---
 
