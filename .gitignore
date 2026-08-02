@@ -1,0 +1,20 @@
+# Docker files
+docker-compose.yml
+Dockerfile
+.dockerignore
+.docker/
+
+# Environment & config
+.env
+.env.local
+.env.*
+
+# Dependencies
+vendor/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
